@@ -1,0 +1,11 @@
+# Rare Finish
+
+A daily UFC trivia game where the obvious answer loses. Seven prompts, 25 seconds each, and rarer correct answers score more points.
+
+The whole site is one file, `index.html`, served with GitHub Pages.
+
+- **Edit:** change `index.html` and push to `main`. The site updates within a minute or two.
+- **Prompts and answers:** the `Q` list near the top of the script. Each answer is written as `Name|alias|alias:tier`, where tier runs from 0 (everyone says it) to 5 (almost nobody does).
+- **Rarity:** on this site, tiers come from the estimates in the `Q` list. Live player-based rarity needs a database, which isn't connected yet.
+
+Rare Finish is an unofficial fan game, not affiliated with the UFC.

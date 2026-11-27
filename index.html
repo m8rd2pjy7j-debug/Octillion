@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rare Finish Fight Trivia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, lowercase, a little cheeky; obvious answers barely count
+IDEA: a late-night daily card, one column, one prompt at a time, like a broadcast lower-third in the dark
+PICTURE: the live prompt card itself, with the climb meter and belt above it
+COLOUR: deep night navy #050a14 to #0b1830, cool white ink, one fight-red accent #ff3b30
+TYPE: Outfit throughout, spaced uppercase wordmark, lowercase interface labels
+LAYOUT: thin top links, centered wordmark and tagline, meter, game card, tiers, how it works, footer */
+:root{color-scheme:dark;--bg:#050a14;--deep:#0b1830;--panel:rgba(255,255,255,.045);--line:rgba(255,255,255,.1);--ink:#eef2f7;--mute:#8d9ab0;--red:#ff3b30;--steel:#7fb2ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:linear-gradient(180deg,#0d1c38 0,#081226 420px,var(--bg) 900px) var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Outfit,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+a{color:inherit}
+.band{padding:clamp(20px,4vw,48px) 16px}
+.col{max-width:600px;margin:0 auto}
+nav{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:14px 16px;font-size:14px;color:var(--mute);text-transform:lowercase}
+nav a{text-decoration:none}nav a:hover{color:var(--ink)}
+nav b{color:var(--ink);font-weight:600;margin-left:4px}
+.mark{text-align:center;font-weight:800;font-size:clamp(26px,6vw,40px);letter-spacing:.42em;padding-left:.42em;margin:8px 0 6px}
+.mark span{color:var(--red)}
+.tag{text-align:center;color:var(--mute);margin:0 0 22px;text-transform:lowercase}
+.meter{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.mtop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mtop b{font-size:34px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.mtop .rk{color:var(--mute);font-weight:600;text-transform:lowercase;flex:1}
+.mtop svg{width:84px;height:auto;flex:none}
+.mbar{height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0 6px}
+.mbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--steel),var(--red));border-radius:4px;transition:width .5s}
+.mlab{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);text-transform:lowercase}
+#live{margin-top:8px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,30px);min-height:420px;display:flex;flex-direction:column;gap:16px;text-align:center;box-shadow:0 30px 80px -40px #000}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:14px;text-transform:lowercase}
+.meta b{color:var(--ink)}
+.dots{display:flex;gap:5px}
+.dots i{width:18px;height:5px;border-radius:3px;background:rgba(255,255,255,.12)}
+.dots i.d{background:var(--ink)}.dots i.c{background:var(--red)}
+.cat{color:var(--steel);font-weight:600;text-transform:lowercase;font-size:15px}
+.prompt{font-size:clamp(26px,5.4vw,38px);font-weight:700}
+.timer{height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+.timer i{display:block;height:100%;background:var(--ink);width:100%}
+.timer.low i{background:var(--red)}
+.tleft{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:3ch}
+form{display:flex;flex-direction:column;gap:10px}
+input[type=text]{font:500 20px Outfit,sans-serif;text-align:center;background:rgba(0,0,0,.35);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:0 16px;min-height:58px;width:100%}
+input[type=text]::placeholder{color:#5f6b80;text-transform:lowercase}
+input[type=text]:focus{outline:none;border-color:var(--steel)}
+.go,.ghost{font:600 18px Outfit,sans-serif;text-transform:lowercase;border-radius:14px;min-height:54px;padding:0 24px;cursor:pointer}
+.go{background:var(--ink);color:var(--bg);border:0}.go:hover{background:#fff}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.ghost:hover{border-color:rgba(255,255,255,.3)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
+.note{min-height:24px;color:var(--steel);font-weight:600;margin:0}
+.hit{display:flex;flex-direction:column;gap:10px;align-items:center}
+.ans{font-size:clamp(26px,5vw,38px);font-weight:700;line-height:1.08}
+.chip{display:inline-flex;align-items:center;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px;white-space:nowrap;text-transform:lowercase}
+.pts{font-size:clamp(48px,10vw,72px);font-weight:800;line-height:1}
+.miss .pts{color:var(--mute)}
+.reveal{border-top:1px solid var(--line);padding-top:14px;color:var(--mute);display:grid;gap:6px;font-size:15px}
+.reveal b{color:var(--ink);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+.row>button{flex:1 1 180px}
+.big{font-size:clamp(64px,14vw,104px);font-weight:800;line-height:1}
+.sum{width:100%;border-collapse:collapse;font-size:15px;text-align:left}
+.sum th,.sum td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.sum th{color:var(--mute);font-weight:500;font-size:13px;text-transform:lowercase}
+.sum td.n{text-align:right;font-weight:700;white-space:nowrap}
+.share{width:100%;min-height:92px;background:rgba(0,0,0,.35);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;font:14px/1.5 ui-monospace,Menlo,monospace;resize:vertical;text-align:center}
+.lead{color:var(--mute);margin:0}
+.fight{display:block;width:100%;height:230px;border-radius:16px;border:1px solid var(--line);background:#081226}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin-top:18px}
+.tier{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.tier b{display:block;font-size:30px;font-weight:800;line-height:1;margin-bottom:8px}
+.sec h2{font-size:clamp(26px,4vw,34px);text-align:center;text-transform:lowercase}
+.sec .col>p{color:var(--mute);margin:8px auto 0;text-align:center}
+.how{display:grid;gap:10px;margin-top:18px}
+.how div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.how h3{font-size:19px;margin-bottom:4px;text-transform:lowercase}
+.how p{font-size:15px;color:var(--mute);margin:0}
+.small{font-size:13px;color:var(--mute);margin:0}
+footer{color:var(--mute);font-size:13px;padding:26px 16px 34px;text-align:center;text-transform:lowercase}
+@keyframes pop{from{transform:scale(.88);opacity:0}to{transform:none;opacity:1}}
+.popin{animation:pop .28s ease-out}
+@media(prefers-reduced-motion:reduce){.popin{animation:none}.mbar i{transition:none}}
+/* pixel deep-sea pass: cyan on night navy, hard edges, pixel display type */
+:root{--cyan:#35d0e4;--steel:#35d0e4;--panel:rgba(53,208,228,.05);--line:rgba(120,200,230,.16)}
+body{background:linear-gradient(180deg,#0b2a44 0,#08182c 380px,#050a14 820px) #050a14}
+.mark,.prompt,.ans,.pts,.big,.mtop b,.go,.ghost,.tier b,.sec h2,.tleft,.chip,.how h3,.card h2,.card h3{font-family:"Pixelify Sans",Outfit,monospace}
+.mark{font-weight:700;letter-spacing:.3em;padding-left:.3em}.mark span{color:var(--cyan)}
+.prompt{font-weight:600;line-height:1.15}.pts,.big,.mtop b{font-weight:700}
+.card,.meter,.tier,.how div{border-radius:6px;border:2px solid var(--line);box-shadow:6px 6px 0 #02060d}
+.card{background:linear-gradient(180deg,rgba(53,208,228,.07),rgba(53,208,228,.02))}
+.go{background:var(--cyan);color:#04121a;border-radius:6px;box-shadow:4px 4px 0 #0d5e6b;font-weight:700}.go:hover{background:#6be4f2}
+.go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #0d5e6b}
+.ghost{border-radius:6px;border-width:2px;font-weight:600}
+input[type=text]{border-radius:6px;border-width:2px;font-family:"Pixelify Sans",Outfit,sans-serif}
+.chip{border-radius:4px;font-weight:600}
+.mbar{height:10px;border-radius:0}.mbar i{border-radius:0;background:repeating-linear-gradient(90deg,var(--cyan) 0 8px,#22a9bd 8px 10px)}
+.timer{border-radius:0}.timer i{background:var(--cyan)}
+.dots i{border-radius:0}.dots i.c{background:var(--cyan)}
+.cat{color:var(--cyan)}
+.fight{border-radius:6px;border:2px solid var(--line);image-rendering:pixelated}
+.share{border-radius:6px}
+</style>
+</head>
+<body>
+<nav><a href="#play">play</a><a href="#scoring">scoring</a><a href="#how">how it works</a><span>best<b id="best">0</b></span><span>streak<b id="streak">0</b></span></nav>
+
+<section class="band" id="play" style="padding-top:8px">
+ <div class="col">
+  <h1 class="mark">RARE <span>FINISH</span></h1>
+  <p class="tag">seven ufc prompts a day. obvious answers barely count. rare ones win the belt.</p>
+  <div class="meter" aria-label="Your ranking">
+   <div class="mtop"><b id="total">0</b><span class="rk" id="rankName">Unranked</span><svg  viewBox="0 0 400 120" aria-hidden="true">
+     <defs><linearGradient id="pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f4ee"/><stop offset=".55" stop-color="#c9c4ba"/><stop offset="1" stop-color="#8e8a82"/></linearGradient>
+     <linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0d0c"/><stop offset=".5" stop-color="#b81d16"/><stop offset="1" stop-color="#2a0d0c"/></linearGradient></defs>
+     <rect x="4" y="38" width="392" height="44" rx="14" fill="url(#st)"/>
+     <rect x="4" y="44" width="392" height="3" fill="#000" opacity=".35"/><rect x="4" y="73" width="392" height="3" fill="#000" opacity=".35"/>
+     <g fill="url(#pl)" stroke="#5f5b55" stroke-width="1.5"><rect x="40" y="34" width="50" height="52" rx="8"/><rect x="310" y="34" width="50" height="52" rx="8"/>
+     <polygon points="166,6 234,6 268,40 268,80 234,114 166,114 132,80 132,40"/></g>
+     <polygon points="175,20 225,20 252,46 252,74 225,100 175,100 148,74 148,46" fill="none" stroke="#e0241b" stroke-width="4"/>
+     <text x="200" y="72" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="34" fill="#2a2a2e">RF</text>
+     <text x="65" y="66" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="15" fill="#3a3a3e">7</text><text x="335" y="66" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="15" fill="#3a3a3e">700</text>
+    </svg></div>
+   <div class="mbar"><i id="mfill"></i></div>
+   <div class="mlab"><span>unranked</span><span>undisputed goat · 700</span></div>
+   <p class="small" id="live">Checking for live player data…</p>
+  </div>
+  <div class="card" id="card" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="band sec" id="scoring">
+ <div class="col">
+  <h2>six tiers of rare</h2>
+  <p>Every correct answer lands on a tier. Name the fighter everybody knows and you're on the undercard. Name the one only a hardcore fan remembers and you get the title shot.</p>
+  <div class="tiers" id="tierList"></div>
+ </div>
+</section>
+
+<section class="band sec" id="how">
+ <div class="col">
+  <h2>how it works</h2>
+  <div class="how">
+   <div><h3>Daily card</h3><p>Everyone gets the same seven prompts each day. You get one attempt, and your daily streak grows each day you play.</p></div>
+   <div><h3>Unlimited</h3><p>A fresh random card whenever you want to practise. Unlimited cards don't count toward your streak.</p></div>
+   <div><h3>Typing answers</h3><p>Small typos are forgiven, and a last name is enough when it's unique. Interim titles count as titles.</p></div>
+   <div><h3>Where rarity comes from</h3><p>Rarity is live: once 20 fans have answered a prompt, its tiers come from what share of players gave each answer, counting each fan once per prompt. Until then a prompt uses our own estimates. Answers are checked against UFC history through mid-2026.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer>rare finish is an unofficial fan game, not affiliated with the ufc. your best score and streak are saved in this browser.</footer>
+
+<script>
+{
+const TIERS=[{n:'Undercard',p:5,bg:'#16233a',fg:'#a9b8cc'},{n:'Prelims',p:15,bg:'#123a4a',fg:'#9fe7f2'},{n:'Main card',p:30,bg:'#1b6f7f',fg:'#e8fbff'},{n:'Co-main',p:50,bg:'#35d0e4',fg:'#04121a'},{n:'Main event',p:75,bg:'#ffffff',fg:'#0b1830'},{n:'Title shot',p:100,bg:'#ff3b30',fg:'#ffffff'}];
+const TDESC=['The answer everyone says','Known to most fans','A solid pick','Getting deep','Hardcore territory','Almost nobody names this'];
+const RANKS=[[0,'Unranked'],[60,'#15 ranked'],[130,'#10 ranked'],[200,'#7 ranked'],[280,'#5 ranked'],[360,'#3 ranked'],[440,'#1 contender'],[520,'Champion'],[640,'Undisputed GOAT']];
+const Q=[
+{c:'Champions',q:'Name a fighter who has held UFC titles in two weight classes',p:1,a:"Conor McGregor|conor|notorious:0;Jon Jones|bones:1;Georges St-Pierre|gsp|georges st pierre|st pierre:1;Daniel Cormier|dc:1;Amanda Nunes:2;Alex Pereira|poatan:2;Randy Couture:3;Henry Cejudo:3;Ilia Topuria:4;BJ Penn|b j penn:4"},
+{c:'Grappling',q:'Name a submission hold',a:"Rear-naked choke|rear naked choke|rnc|rear naked|mata leao:0;Armbar|arm bar:0;Guillotine|guillotine choke:1;Triangle choke|triangle:1;Kimura:2;Arm-triangle choke|arm triangle|head and arm choke:2;Americana|keylock:3;D'Arce choke|darce|brabo choke:3;Anaconda choke|anaconda:3;Heel hook:3;Kneebar|knee bar:3;Omoplata:4;North-south choke|north south:4;Ezekiel choke|ezekiel:4;Calf slicer:4;Straight ankle lock|ankle lock:4;Von Flue choke|von flue:5;Twister:5;Gogoplata:5;Peruvian necktie:5;Suloev stretch:5;Bulldog choke:5;Neck crank|can opener:5;Inverted triangle:5;Wristlock|wrist lock:5"},
+{c:'World stage',q:'Name a country that has produced a UFC champion',a:"United States|usa|us|america|united states of america:0;Brazil|brasil:0;Russia|dagestan:1;Ireland:1;Canada:2;Mexico:2;Nigeria:2;Australia:3;New Zealand:3;China:3;Georgia:3;Spain:3;South Africa:4;United Kingdom|uk|england|great britain|britain:4;Poland:4;Kyrgyzstan:4;Cameroon:4;Czech Republic|czechia:4;Netherlands|holland:5;Belarus:5;Jamaica:5;Peru:5;United Arab Emirates|uae:5;Sweden:5"},
+{c:'Nicknames',q:"Name a UFC fighter's nickname",a:"The Notorious · Conor McGregor|notorious:0;Bones · Jon Jones:0;The Eagle · Khabib Nurmagomedov|eagle:1;The Spider · Anderson Silva|spider:1;Poatan · Alex Pereira:1;Rowdy · Ronda Rousey:1;Cowboy · Donald Cerrone:1;The Last Stylebender · Israel Adesanya|last stylebender|stylebender:1;Rush · Georges St-Pierre:2;Suga · Sean O'Malley|sugar:2;The Predator · Francis Ngannou|predator:2;The Diamond · Dustin Poirier|diamond:2;The Korean Zombie · Chan Sung Jung|korean zombie|tkz:2;Gamebred · Jorge Masvidal:2;Thug Rose · Rose Namajunas|thug:3;Do Bronx · Charles Oliveira:3;The Iceman · Chuck Liddell|iceman:3;Wonderboy · Stephen Thompson|wonder boy:3;El Matador · Ilia Topuria|matador:3;Blessed · Max Holloway:3;Borz · Khamzat Chimaev:4;The Great · Alexander Volkanovski|great:4;Bullet · Valentina Shevchenko:4;The Lioness · Amanda Nunes|lioness:4;The Reaper · Robert Whittaker|reaper:4;Rocky · Leon Edwards:4;The Baddy · Paddy Pimblett|baddy:4;Shogun · Mauricio Rua:4;Triple C · Henry Cejudo:4;The Dragon · Lyoto Machida|dragon:4;The Machine · Merab Dvalishvili|machine:5;The Natural · Randy Couture|natural:5;The Prodigy · BJ Penn|prodigy:5;Minotauro · Antonio Rodrigo Nogueira:5"},
+{c:'Heavyweights',q:'Name a UFC heavyweight champion (interim counts)',p:1,a:"Jon Jones|bones:0;Francis Ngannou:0;Brock Lesnar:1;Stipe Miocic:1;Daniel Cormier|dc:1;Cain Velasquez|cain:2;Junior dos Santos|dos santos|jds|cigano:2;Tom Aspinall:2;Randy Couture:2;Fabricio Werdum:3;Frank Mir:3;Andrei Arlovski:3;Ciryl Gane:4;Shane Carwin:4;Antonio Rodrigo Nogueira|minotauro|big nog:4;Tim Sylvia:4;Mark Coleman:4;Josh Barnett:4;Ricco Rodriguez:5;Bas Rutten:5;Kevin Randleman:5;Maurice Smith:5"},
+{c:'Results',q:'Name a way a UFC fight can end',a:"Knockout|ko:0;TKO|technical knockout|referee stoppage:0;Submission|tap out|tapout:0;Unanimous decision|decision:1;Split decision:2;Majority decision:3;Doctor stoppage|doctors stoppage:3;Disqualification|dq:3;No contest|nc:3;Draw:3;Corner stoppage|retirement|corner retirement:4;Verbal submission|verbal tap:4;Technical submission:5;Technical decision:5;Technical draw:5"},
+{c:'Champions',q:"Name a UFC women's champion",p:1,a:"Ronda Rousey|rowdy:0;Amanda Nunes:0;Valentina Shevchenko|bullet:1;Holly Holm:1;Zhang Weili|weili:2;Rose Namajunas|thug rose:2;Joanna Jedrzejczyk|joanna:2;Miesha Tate:2;Cris Cyborg|cyborg|cristiane justino:3;Julianna Pena:3;Alexa Grasso:3;Kayla Harrison:3;Carla Esparza:3;Germaine de Randamie|de randamie|gdr:4;Raquel Pennington:4;Jessica Andrade:4;Nicco Montano:5"},
+{c:'Fighters',q:'Name a Brazilian fighter who has competed in the UFC',p:1,a:"Anderson Silva|spider:0;Charles Oliveira|do bronx:0;Alex Pereira|poatan:0;Jose Aldo:1;Royce Gracie:1;Vitor Belfort:1;Amanda Nunes:1;Lyoto Machida:2;Junior dos Santos|dos santos|jds|cigano:2;Wanderlei Silva|axe murderer:2;Mauricio Rua|shogun|shogun rua:2;Cris Cyborg|cyborg:2;Antonio Rodrigo Nogueira|minotauro|big nog:3;Fabricio Werdum:3;Glover Teixeira:3;Jessica Andrade:3;Deiveson Figueiredo:3;Gilbert Burns|durinho:3;Paulo Costa|borrachinha:3;Alexandre Pantoja:3;Thiago Alves|pitbull:4;Renan Barao:4;Demian Maia:4;Rafael dos Anjos|dos anjos|rda:4;Edson Barboza:4;Ronaldo Souza|jacare:4;Diego Lopes:4;Michel Pereira:4;Johnny Walker:4;Antonio Rogerio Nogueira|minotoro|lil nog:5;Thiago Santos|marreta:5;Marlon Moraes:5"},
+{c:'Venues',q:'Name a city that has hosted a UFC event',a:"Las Vegas|vegas:0;New York|new york city|nyc:1;Abu Dhabi:1;London:2;Rio de Janeiro|rio:2;Toronto:2;Los Angeles|la:2;Sydney:3;Melbourne:3;Montreal:3;Paris:3;Dublin:3;Mexico City:3;Sao Paulo:3;Houston:3;Dallas:3;Miami:3;Boston:3;Chicago:3;Riyadh:3;Perth:4;Denver:4;Newark:4;Philadelphia:4;Anaheim:4;Nashville:4;Atlantic City:4;Salt Lake City:4;Manchester:4;Glasgow:4;Stockholm:4;Auckland:4;Singapore:4;Tokyo:4;Shanghai:4;Belfast:5;Hamburg:5;Krakow:5;Moscow:5;Copenhagen:5;Rotterdam:5;Saitama:5;Tulsa:5;Charlotte:5"},
+{c:'Styles',q:'Name a martial art fighters bring into the cage',a:"Boxing:0;Wrestling:0;Brazilian jiu-jitsu|bjj|jiu jitsu|jujitsu|jiujitsu:0;Muay Thai:1;Kickboxing:1;Judo:2;Karate:2;Sambo:2;Taekwondo|tae kwon do|tkd:3;Greco-Roman wrestling|greco roman|greco:3;Freestyle wrestling:3;Kyokushin:4;Shotokan:4;Combat sambo:4;Catch wrestling:4;Sumo:4;Kung fu:4;Capoeira:5;Savate:5;Sanda|sanshou:5;Lethwei:5"},
+{c:'Lightweights',q:'Name a UFC lightweight champion (interim counts)',p:1,a:"Khabib Nurmagomedov|khabib|eagle:0;Conor McGregor|conor:0;Islam Makhachev|islam:1;Charles Oliveira|do bronx:1;Ilia Topuria:2;Dustin Poirier:2;Justin Gaethje:3;Tony Ferguson:3;BJ Penn|b j penn:3;Frankie Edgar:3;Anthony Pettis|showtime:3;Eddie Alvarez:4;Benson Henderson|bendo:4;Rafael dos Anjos|dos anjos|rda:4;Sean Sherk:5;Jens Pulver:5"},
+{c:'History',q:'Name a fighter who was at UFC 1 in 1993 (alternates count)',p:1,a:"Royce Gracie:0;Ken Shamrock:1;Gerard Gordeau:3;Art Jimmerson:4;Teila Tuli:4;Pat Smith|patrick smith:4;Kevin Rosier:5;Zane Frazier:5;Jason DeLucia:5;Trent Jenkins:5"},
+{c:'Welterweights',q:'Name a UFC welterweight champion (interim counts)',p:1,a:"Georges St-Pierre|gsp|georges st pierre|st pierre:0;Kamaru Usman:1;Matt Hughes:2;Colby Covington:2;Tyron Woodley:2;Leon Edwards:2;Robbie Lawler:3;BJ Penn|b j penn:3;Matt Serra:3;Belal Muhammad|belal:3;Jack Della Maddalena|della maddalena|jdm:3;Carlos Condit:4;Johny Hendricks|johnny hendricks:4;Pat Miletich:5;Carlos Newton:5"},
+{c:'Middleweights',q:'Name a UFC middleweight champion (interim counts)',p:1,a:"Anderson Silva|spider:0;Israel Adesanya|izzy|stylebender:0;Georges St-Pierre|gsp|georges st pierre|st pierre:1;Alex Pereira|poatan:1;Michael Bisping|the count:2;Robert Whittaker|reaper:2;Chris Weidman:2;Luke Rockhold:3;Dricus du Plessis|du plessis|dricus|ddp:3;Sean Strickland:3;Khamzat Chimaev|borz|khamzat:3;Rich Franklin|ace:3;Evan Tanner:4;Murilo Bustamante:4;Dave Menne:5"},
+{c:'Light heavyweights',q:'Name a UFC light heavyweight champion',p:1,a:"Jon Jones|bones:0;Chuck Liddell|iceman:0;Alex Pereira|poatan:1;Daniel Cormier|dc:1;Tito Ortiz:1;Quinton Jackson|rampage|rampage jackson:2;Lyoto Machida|dragon:2;Mauricio Rua|shogun|shogun rua:2;Forrest Griffin:2;Randy Couture:2;Jiri Prochazka|bjp:3;Glover Teixeira:3;Jan Blachowicz:3;Rashad Evans:3;Jamahal Hill|sweet dreams:4;Magomed Ankalaev:4;Vitor Belfort:4;Frank Shamrock:5"},
+{c:'Lighter divisions',q:"Name a UFC men's featherweight or bantamweight champion",p:1,a:"Conor McGregor|conor:0;Sean O'Malley|suga:0;Jose Aldo:1;Max Holloway|blessed:1;Alexander Volkanovski|volk:1;Ilia Topuria|el matador:1;Dominick Cruz:2;TJ Dillashaw|t j dillashaw:2;Merab Dvalishvili|merab:2;Aljamain Sterling|aljo:2;Petr Yan|no mercy:3;Cody Garbrandt|no love:3;Henry Cejudo|triple c:3;Renan Barao:4"},
+{c:'Flyweights',q:"Name a UFC flyweight champion (men's or women's)",p:1,a:"Demetrious Johnson|mighty mouse|dj:0;Valentina Shevchenko|bullet:1;Henry Cejudo|triple c:1;Brandon Moreno:2;Deiveson Figueiredo|deus da guerra:2;Alexandre Pantoja|the cannibal:2;Alexa Grasso:3;Nicco Montano:4"},
+{c:'Striking',q:'Name a strike you can throw in the UFC',a:"Jab:0;Cross|straight|straight right:0;Hook|left hook:0;Uppercut:1;Head kick|high kick:1;Leg kick|low kick:1;Elbow:1;Knee:1;Body kick:2;Flying knee:2;Front kick:2;Overhand|overhand right:2;Spinning back fist|spinning backfist|backfist:3;Spinning back kick:3;Superman punch:3;Teep|push kick:3;Calf kick:3;Hammerfist|hammer fist:3;Spinning elbow:4;Axe kick:4;Wheel kick|spinning wheel kick:4;Oblique kick:4;Side kick:4;Question mark kick:5;Crescent kick:5;Soccer kick:5"},
+{c:'Opponents',q:'Name a fighter who has faced Conor McGregor in the UFC',p:1,a:"Khabib Nurmagomedov|khabib|eagle:0;Nate Diaz:0;Dustin Poirier|diamond:1;Jose Aldo:1;Eddie Alvarez:2;Donald Cerrone|cowboy:2;Max Holloway|blessed:2;Chad Mendes:3;Dennis Siver:4;Marcus Brimage:5;Diego Brandao:5"},
+{c:'Opponents',q:'Name a fighter Jon Jones has beaten in the UFC',p:1,a:"Daniel Cormier|dc:0;Alexander Gustafsson|gus:1;Stipe Miocic:1;Ciryl Gane:1;Rashad Evans:2;Lyoto Machida:2;Mauricio Rua|shogun|shogun rua:2;Quinton Jackson|rampage|rampage jackson:2;Vitor Belfort:2;Chael Sonnen:2;Glover Teixeira:3;Dominick Reyes:3;Thiago Santos|marreta:3;Anthony Smith|lionheart:3;Ovince Saint Preux|osp|saint preux:4;Ryan Bader:4;Stephan Bonnar:4;Brandon Vera:4;Vladimir Matyushenko:5;Jake O'Brien:5;Andre Gusmao:5"},
+{c:'Camps',q:'Name a famous MMA gym or fight team',a:"American Top Team|att:0;American Kickboxing Academy|aka:0;Jackson Wink MMA|jackson wink|jackson winkeljohn|jacksons mma:0;City Kickboxing|city kick:1;Team Alpha Male|alpha male:1;SBG Ireland|straight blast gym|sbg:1;Tristar Gym|tristar:2;Xtreme Couture:2;Chute Boxe|chuteboxe:2;Kill Cliff FC|kill cliff|sanford mma:2;Nova Uniao:3;Black House:3;Kings MMA:3;Blackzilians:3;Syndicate MMA|syndicate:4;Roufusport:4;Elevation Fight Team|elevation:4;Team Quest:4;Miletich Fighting Systems|miletich:4;Allstars Training Center|allstars:4;Fortis MMA|fortis:5;Lions Den|the lions den:5;Hammer House:5;Factory X:5"},
+{c:'Fighters',q:'Name a UFC fighter from Ireland or the UK',p:1,a:"Conor McGregor|conor|notorious:0;Michael Bisping|the count:0;Leon Edwards|rocky:1;Paddy Pimblett|the baddy:1;Tom Aspinall:1;Ian Garry|ian machado garry|the future:2;Darren Till|gorilla:2;Molly McCann|meatball:3;Dan Hardy|outlaw:3;Paul Craig|bearjew:3;Michael Page|mvp:3;Arnold Allen|almighty:4;Ross Pearson:4;Brad Pickett:4;Jimi Manuwa:4;Muhammad Mokaev:4;Joseph Duffy:4;Norman Parke:5;Cathal Pendred:5;Aisling Daly:5"},
+{c:'Divisions',q:'Name a UFC weight class',a:"Heavyweight:0;Lightweight:0;Middleweight:1;Welterweight:1;Light heavyweight:1;Featherweight:2;Bantamweight:2;Flyweight:3;Strawweight:4"},
+{c:'Rules',q:'Name something that is a foul in a UFC fight',a:"Eye poke|eye gouge|eye gouging|eye poking:0;Groin strike|low blow|groin kick|cup shot:0;Headbutt|head butt:1;Biting:1;Hair pulling|pulling hair:2;Strikes to the back of the head|back of the head|rabbit punch:2;Grabbing the fence|fence grab:2;Fish hooking|fishhook|fish hook:3;Small joint manipulation|finger lock:3;Kneeing a downed opponent|knee to a downed opponent|illegal knee:3;Kicking a downed opponent|soccer kick|stomp:3;Grabbing shorts|holding shorts|grabbing gloves:3;Attacking after the bell|hitting after the bell:3;Throat strike|strike to the throat:4;Strikes to the spine|spine:4;Spitting:4;Spiking|piledriver:4;Timidity|running away:5;Throwing an opponent out of the cage:5;Corner interference:5;Abusive language:5"},
+{c:'Broadcast',q:'Name someone who has commentated or announced UFC events',p:1,a:"Joe Rogan|rogan:0;Bruce Buffer:0;Daniel Cormier|dc:1;Jon Anik:2;Mike Goldberg:2;Dominick Cruz:3;Paul Felder:3;Michael Bisping:3;Kenny Florian:4;Brendan Fitzgerald:4;Laura Sanko:4;Brian Stann:4;Dan Hardy:4;Megan Olivi:4;Jimmy Smith:5"}];
+
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/['’`.]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+for(const q of Q){
+ q.k=norm(q.q).replace(/ /g,'-').slice(0,80);
+ q.A=q.a.split(';').map(x=>{const i=x.lastIndexOf(':'),parts=x.slice(0,i).split('|');return{n:parts[0],al:parts.map(p=>norm(p.split(' · ')[0])),t:+x.slice(i+1)}});
+ q.amb={};
+ if(q.p){const cnt={};for(const e of q.A){e.ln=norm(e.n).split(' ').pop();cnt[e.ln]=(cnt[e.ln]||[]).concat(e)}
+  for(const[k,v]of Object.entries(cnt)){if(v.length===1){if(!v[0].al.includes(k))v[0].al.push(k)}else q.amb[k]=v}}}
+function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function match(q,input){const s=norm(input);if(!s)return{k:'empty'};
+ for(const e of q.A)if(e.al.includes(s))return{k:'hit',e};
+ if(q.amb[s])return{k:'amb',list:q.amb[s]};
+ let best=null,bd=9;for(const e of q.A)for(const a of e.al){if(a.length<5)continue;const lim=a.length>=9?2:1,d=lev(s,a);if(d<=lim&&d<bd){bd=d;best=e}}
+ return best?{k:'hit',e:best}:{k:'miss'}}
+
+/* storage */
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const dkey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=dkey(),cardNo=Math.floor((new Date(today+'T12:00')-new Date('2026-11-01T12:00'))/864e5)+1;
+let stats=ls.get('rf-stats',{best:0,streak:0,last:'',played:0});
+function paintStats(){$('best').textContent=stats.best;$('streak').textContent=stats.streak}
+
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pickQs(r){const idx=Q.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}return idx.slice(0,7)}
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h};
+
+const $=id=>document.getElementById(id),card=$('card');
+let g=null,timerId=null;
+const TIME=25;
+const rankOf=s=>{let r=0;RANKS.forEach((x,i)=>{if(s>=x[0])r=i});return r};
+function paintLadder(score){const r=rankOf(score);$('total').textContent=score;$('rankName').textContent=RANKS[r][1];$('mfill').style.width=Math.min(100,score/7)+'%'}
+$('tierList').innerHTML=TIERS.map((t,i)=>`<div class="tier"><b style="color:${i===5?'#ff3b30':i>=3?'#35d0e4':'var(--ink)'}">${t.p}</b><span class="chip" style="background:${t.bg};color:${t.fg}">${t.n}</span><p class="small" style="margin-top:10px">${TDESC[i]}</p></div>`).join('');
+const chip=t=>`<span class="chip" style="background:${TIERS[t].bg};color:${TIERS[t].fg}">${TIERS[t].n}</span>`;
+const total=()=>g?g.res.reduce((s,r)=>s+r.pts,0):0;
+const dots=()=>`<div class="dots">${g.qs.map((_,i)=>`<i class="${i<g.i?'d':i===g.i?'c':''}"></i>`).join('')}</div>`;
+
+function home(){
+ clearInterval(timerId);g=null;paintLadder(0);
+ const done=ls.get('rf-day-'+today,null);
+ card.innerHTML=`<div class="meta"><span>Daily card <b>#${cardNo}</b></span><span>${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</span></div>
+  <h2 class="prompt">${done?`You scored ${done.score} on today's card`:'Tonight: seven bouts, one belt'}</h2>
+  <p class="lead">${done?`That's ${esc(RANKS[rankOf(done.score)][1])}. A new card drops at midnight. Keep sharp with an unlimited card.`:'Every prompt has dozens of right answers. The obvious one gets you 5 points. The one nobody else thinks of gets you 100.'}</p>
+  <div class="row" style="margin-top:auto">${done?`<button class="go" id="un">Play unlimited</button><button class="ghost" id="see">See today's results</button>`:`<button class="go" id="day">Start today's card</button><button class="ghost" id="un">Play unlimited</button>`}</div>
+  <p class="small">Tip: say what a hardcore fan would say, not what your uncle would.</p>`;
+ $('day')?.addEventListener('click',()=>start('daily'));
+ $('un').addEventListener('click',()=>start('free'));
+ $('see')?.addEventListener('click',()=>{g={mode:'daily',qs:done.qs,res:done.res,i:7};end(true)});
+}
+function start(mode){
+ const qs=mode==='daily'?pickQs(rng(hash('rf'+today))):pickQs(Math.random);
+ g={mode,qs,i:0,res:[]};ask()}
+function ask(){
+ const q=Q[g.qs[g.i]];g.dead=Date.now()+TIME*1000;g.busy=false;
+ card.innerHTML=`<div class="meta"><span>${g.mode==='daily'?'Daily card #'+cardNo:'Unlimited'} · Bout <b>${g.i+1}</b> of 7</span>${dots()}</div>
+  <span class="cat">${q.c}</span><h2 class="prompt popin">${q.q}</h2>
+  <div class="row" style="gap:12px;flex-wrap:nowrap"><div class="timer" id="tb" style="flex:1"><i id="tf"></i></div><span class="tleft" id="tl">${TIME}s</span></div>
+  <form id="f" autocomplete="off"><input type="text" id="in" placeholder="type your answer" aria-label="Your answer" autocapitalize="words" spellcheck="false" enterkeyhint="go"><button class="go">Lock it in</button></form>
+  <p class="note" id="nt"></p>
+  <div class="row" style="margin-top:auto"><button class="ghost" id="pass" style="flex:0 1 auto;min-height:44px">pass</button></div>`;
+ const inp=$('in');inp.focus({preventScroll:true});
+ $('f').addEventListener('submit',e=>{e.preventDefault();const m=match(q,inp.value);
+  if(m.k==='empty'){$('nt').textContent='Type an answer first.';return}
+  if(m.k==='amb'){$('nt').textContent=`More than one fits: ${m.list.map(e=>e.n.split(' · ')[0]).join(', ')}. Add a first name.`;return}
+  resolve(m.k==='hit'?{e:m.e,typed:inp.value}:{typed:inp.value,miss:true})});
+ $('pass').addEventListener('click',()=>resolve({pass:true}));
+ clearInterval(timerId);timerId=setInterval(tick,100);tick();
+}
+function tick(){const left=Math.max(0,(g.dead-Date.now())/1000),tf=$('tf');if(!tf)return;
+ tf.style.width=(left/TIME*100)+'%';$('tl').textContent=Math.ceil(left)+'s';$('tb').classList.toggle('low',left<6);
+ if(left<=0)resolve({time:true})}
+function resolve(r){
+ if(g.busy)return;g.busy=true;clearInterval(timerId);
+ const q=Q[g.qs[g.i]],tf=r.e?tierFor(q,r.e):null,pts=tf?TIERS[tf.t].p:0;
+ g.res.push({a:r.e?r.e.n:(r.typed||''),t:tf?tf.t:-1,pts});
+ if(r.e)record(q,r.e);
+ paintLadder(total());
+ const rare=q.A.filter(e=>e!==r.e).sort((a,b)=>b.t-a.t).slice(0,3).map(e=>e.n).join(', ');
+ const common=topLive(q,r.e)||q.A.find(e=>e.t===0&&e!==r.e);
+ const head=r.e?`<div class="hit popin"><span class="ans">${esc(r.e.n)}</span>${chip(tf.t)}<span class="small">${tf.est?'Estimated rarity':`Picked by ${pctTxt(tf.share)} of ${tf.T} fans`}</span></div><div class="pts popin">+${pts}</div>`
+  :`<div class="miss popin"><span class="ans">${r.time?'Time ran out':r.pass?'You passed':`“${esc(r.typed)}” isn't on our card`}</span><div class="pts">+0</div></div>`;
+ const last=g.i===6;
+ card.innerHTML=`<div class="meta"><span>Bout <b>${g.i+1}</b> of 7</span>${dots()}</div><canvas class="fight" id="fx" aria-label="${r.e?'Your fighter lands a combo':'Your fighter gets hit'}"></canvas><span class="cat">${q.c}</span><h3 style="font-size:20px;color:var(--mute);font-weight:500">${q.q}</h3>${head}
+  ${r.miss?'<p class="small">Spelling looks right? It may not be a correct answer, or it may be one we missed.</p>':''}
+  <div class="reveal"><span>Rarest picks: <b>${esc(rare)}</b></span>${common?`<span>Most fans say: <b>${esc(common.n)}</b></span>`:''}</div>
+  <div class="row" style="margin-top:auto"><button class="go" id="nx">${last?'See your scorecard':'Next bout'}</button></div>`;
+ playFight($('fx'),r.e?{moves:COMBO[tf.t]}:{miss:true});
+ const nx=$('nx');nx.focus({preventScroll:true});
+ nx.addEventListener('click',()=>{g.i++;g.i<7?ask():end(false)})}
+function end(replay){
+ const s=total(),r=rankOf(s);paintLadder(s);
+ if(!replay){
+  if(g.mode==='daily'){ls.set('rf-day-'+today,{score:s,qs:g.qs,res:g.res});
+   const y=new Date();y.setDate(y.getDate()-1);stats.streak=stats.last===dkey(y)?stats.streak+1:stats.last===today?stats.streak:1;stats.last=today}
+  stats.best=Math.max(stats.best,s);stats.played++;ls.set('rf-stats',stats);paintStats()}
+ const bars=g.res.map(x=>x.t<0?'·':'▁▂▃▅▆█'[x.t]).join('');
+ const share=`Rare Finish ${g.mode==='daily'?'#'+cardNo:'(unlimited)'}\n${bars}  ${s}/700\n${RANKS[r][1]}`;
+ card.innerHTML=`<div class="meta"><span>${g.mode==='daily'?'Daily card #'+cardNo:'Unlimited card'} · Final</span>${dots()}</div><canvas class="fight" id="fx" aria-label="Knockout"></canvas>
+  <div><span class="big popin">${s}</span><h2 style="font-size:clamp(22px,4vw,30px);margin-top:6px;text-transform:lowercase">${esc(RANKS[r][1])}</h2></div>
+  <table class="sum"><thead><tr><th>Prompt</th><th>Your answer</th><th>Tier</th><th style="text-align:right">Pts</th></tr></thead><tbody>
+  ${g.res.map((x,i)=>`<tr><td>${Q[g.qs[i]].c}</td><td>${x.a?esc(x.a):'<span style="color:var(--mute)">No answer</span>'}</td><td>${x.t<0?'<span style="color:var(--mute)">Miss</span>':chip(x.t)}</td><td class="n">${x.pts}</td></tr>`).join('')}
+  </tbody></table>
+  <textarea class="share" id="sh" readonly aria-label="Shareable result">${esc(share)}</textarea>
+  <div class="row"><button class="go" id="cp">Copy result</button><button class="ghost" id="again">Play unlimited</button><button class="ghost" id="hm">Home</button></div>`;
+ playFight($('fx'),{moves:FIN,finale:true});
+ $('cp').addEventListener('click',async()=>{const b=$('cp');try{await navigator.clipboard.writeText(share);b.textContent='Copied'}catch(e){$('sh').select();b.textContent='Selected, press copy'}});
+ $('again').addEventListener('click',()=>start('free'));
+ $('hm').addEventListener('click',home)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&g&&!g.busy&&g.dead)g.dead+=0});
+/* fight graphic */
+const COMBO=[['jab'],['jab','cross'],['jab','cross','hook'],['jab','cross','hook','kick'],['jab','cross','uppercut','knee','hook'],['jab','cross','hook','uppercut','knee','headkick']];
+const FIN=['jab','cross','hook','uppercut','headkick'];
+const FA={skin:'#c68a62',hair:'#1b1410',shorts:'#ff3b30',trim:'#ffffff'},FB={skin:'#e6bf9c',hair:'#6b4a2a',shorts:'#2f6fe0',trim:'#ffffff'};
+const HY={jab:-158,cross:-156,hook:-166,uppercut:-178,kick:-120,headkick:-178,knee:-118};
+const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+function shade(h,k){const n=parseInt(h.slice(1),16);return`rgb(${Math.round((n>>16)*k)},${Math.round((n>>8&255)*k)},${Math.round((n&255)*k)})`}
+function pose(m,e,b){let hip=[0,-92+b],sh=[6,-150+b],hd=[10,-175+b],lh=[38,-150+b],rh=[22,-141+b],lf=[26,0],rf=[-24,0],lk=[22,-46],rk=[-18,-46],le=14,re=17;const L=(p,q)=>lerp(p,q,e);
+ if(m==='jab'){lh=L(lh,[100,-156]);sh[0]+=8*e;hd[0]+=7*e;le=14-12*e}
+ else if(m==='cross'){rh=L(rh,[102,-154]);sh[0]+=14*e;hd[0]+=12*e;hip[0]+=4*e;re=17-15*e}
+ else if(m==='hook'){rh=L(rh,[80,-166]);sh[0]+=12*e;hd[0]+=10*e;re=17-22*e}
+ else if(m==='uppercut'){rh=L(rh,[74,-186]);sh[0]+=10*e;hd[0]+=6*e;re=17+10*e}
+ else if(m==='kick'){lf=L(lf,[122,-122]);lk=L(lk,[66,-104]);sh[0]-=16*e;hd[0]-=18*e}
+ else if(m==='headkick'){lf=L(lf,[116,-182]);lk=L(lk,[58,-128]);sh[0]-=22*e;hd[0]-=26*e;hip[1]-=6*e}
+ else if(m==='knee'){lk=L(lk,[62,-118]);lf=L(lf,[26,-70]);sh[0]+=12*e;hd[0]+=12*e;lh=L(lh,[74,-168]);rh=L(rh,[70,-162])}
+ else if(m==='hit'){hd[0]-=14*e;sh[0]-=10*e;lh=L(lh,[30,-136]);rh=L(rh,[16,-128])}
+ return{hip,sh,hd,lh,rh,lf,rf,lk,rk,le,re}}
+function limb(c,a,k,b,w,col){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(k[0],k[1]);c.lineTo(b[0],b[1]);c.stroke()}
+const box=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
+function fighter(c,F,x,G,dir,sc,m,e,ko,b){
+ const dk=shade(F.skin,.72),P=pose(m,e,b);
+ c.save();c.translate(x,G);c.fillStyle='rgba(0,0,0,.35)';const sw=(ko?170:84)*sc;c.fillRect((ko?-dir*50*sc:0)-sw/2,-3,sw,7);
+ c.scale(dir*sc,sc);if(ko){c.translate(-ko*14,-ko*6);c.rotate(-ko*1.5)}
+ c.lineCap='square';c.lineJoin='miter';c.miterLimit=2;
+ const {hip,sh,hd,lh,rh,lf,rf,lk,rk}=P,elb=(s,h,dy)=>[(s[0]+h[0])/2-4,(s[1]+h[1])/2+dy];
+ const hr=[hip[0]-10,hip[1]+18],hl=[hip[0]+10,hip[1]+18],sr=[sh[0]-12,sh[1]+4],sl=[sh[0]+12,sh[1]+3];
+ limb(c,hr,rk,rf,18,dk);box(c,rf[0]-10,rf[1]-9,26,9,dk);
+ limb(c,sr,elb(sr,rh,P.re),rh,14,dk);box(c,rh[0]-11,rh[1]-11,22,22,shade(F.shorts,.72));
+ c.fillStyle=F.skin;c.beginPath();c.moveTo(sh[0]-22,sh[1]-4);c.lineTo(sh[0]+22,sh[1]-4);c.lineTo(hip[0]+18,hip[1]+2);c.lineTo(hip[0]-18,hip[1]+2);c.closePath();c.fill();
+ box(c,sh[0]-2,sh[1]+10,12,3,dk);box(c,(sh[0]+hip[0])/2,(sh[1]+hip[1])/2+4,3,16,dk);
+ box(c,hip[0]-24,hip[1]-6,48,34,F.shorts);box(c,hip[0]-24,hip[1]-6,48,6,F.trim);box(c,hip[0]+14,hip[1],6,28,F.trim);
+ limb(c,hl,lk,lf,19,F.skin);box(c,lf[0]-8,lf[1]-9,28,9,F.skin);
+ box(c,sh[0]-6,sh[1]-14,14,16,F.skin);
+ box(c,hd[0]-16,hd[1]-18,32,34,F.skin);box(c,hd[0]-17,hd[1]-22,34,10,F.hair);box(c,hd[0]-17,hd[1]-22,11,24,F.hair);
+ box(c,hd[0]-6,hd[1]-2,6,9,dk);
+ if(ko>.3){box(c,hd[0]+6,hd[1]-7,8,3,'#111')}else{box(c,hd[0]+8,hd[1]-7,5,5,'#111');box(c,hd[0]+4,hd[1]-11,12,3,F.hair)}
+ box(c,hd[0]+6,hd[1]+8,10,3,dk);
+ limb(c,sl,elb(sl,lh,P.le),lh,15,F.skin);box(c,lh[0]-12,lh[1]-12,24,24,F.shorts);box(c,lh[0]-12,lh[1]+6,24,5,F.trim);
+ c.restore()}
+let fxId=0;
+function playFight(cv,o){
+ if(!cv)return;cancelAnimationFrame(fxId);
+ const k=Math.min(2,devicePixelRatio||1),w=cv.clientWidth||520,h=cv.clientHeight||210,PX=3;cv.width=Math.round(w*k);cv.height=Math.round(h*k);
+ const c=cv.getContext('2d'),off=document.createElement('canvas');off.width=Math.ceil(w/PX);off.height=Math.ceil(h/PX);const oc=off.getContext('2d');
+ const sc=Math.min(.82,h/280),G=h-30,ax=w/2-58*sc,bx=w/2+58*sc;
+ const seq=o.miss?['jab','cross']:o.moves,PER=17,CON=6,end=seq.length*PER+(o.finale?80:26);
+ let f=0,hits=0,hitT=0,shake=0,sparks=[],label='',flash=0;
+ const crowd=Array.from({length:140},(_,i)=>({x:Math.random()*w,y:8+Math.random()*h*.3,s:5+Math.random()*4,g:22+Math.floor(Math.random()*26)}));
+ const ocx=w/2,ocy=G-8,rx=w*.48,ry=h*.15,FH=h*.36;
+ const oct=Array.from({length:8},(_,i)=>{const a=i*Math.PI/4+Math.PI/8;return[ocx+Math.cos(a)*rx,ocy+Math.sin(a)*ry,Math.sin(a)]});
+ const scene=x=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0a1730');g.addColorStop(1,'#050a14');x.fillStyle=g;x.fillRect(0,0,w,h);
+  for(const p of crowd){x.fillStyle=`rgb(${p.g},${p.g+6},${p.g+18})`;x.fillRect(p.x,p.y,p.s,p.s);x.fillRect(p.x-p.s*.4,p.y+p.s,p.s*1.8,p.s)}
+  if(Math.random()<.3){const p=crowd[Math.floor(Math.random()*crowd.length)];x.fillStyle='#fff';x.fillRect(p.x,p.y,3,3)}
+  const back=oct.filter(p=>p[2]<0.1).sort((a,b)=>a[0]-b[0]);
+  x.fillStyle='rgba(16,28,50,.75)';x.beginPath();back.forEach((p,i)=>i?x.lineTo(p[0],p[1]-FH):x.moveTo(p[0],p[1]-FH));for(let i=back.length-1;i>=0;i--)x.lineTo(back[i][0],back[i][1]);x.closePath();x.fill();
+  x.save();x.clip();x.strokeStyle='rgba(150,175,210,.22)';x.lineWidth=1;x.beginPath();for(let i=-h;i<w+h;i+=10){x.moveTo(i,0);x.lineTo(i+h,h);x.moveTo(i,0);x.lineTo(i-h,h)}x.stroke();x.restore();
+  const mg=x.createLinearGradient(0,ocy-ry,0,ocy+ry);mg.addColorStop(0,'#9aa6b8');mg.addColorStop(1,'#d5dbe5');x.fillStyle=mg;x.beginPath();oct.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fill();
+  x.strokeStyle='#ff3b30';x.lineWidth=3;x.beginPath();x.ellipse(ocx,ocy,rx*.32,ry*.55,0,0,6.283);x.stroke();
+  for(const p of back){box(x,p[0]-4,p[1]-FH-4,8,FH+4,'#0d0f14');box(x,p[0]-5,p[1]-FH-6,10,12,p[0]<ocx?'#ff3b30':'#2f6fe0')}
+  x.fillStyle='rgba(10,20,40,.9)';x.fillRect(back[0][0],back[0][1]-FH-2,back[back.length-1][0]-back[0][0],3)};
+ const fence=()=>{c.save();c.strokeStyle='rgba(6,10,18,.62)';c.lineWidth=2.2;c.beginPath();for(let i=-h;i<w+h;i+=24){c.moveTo(i,0);c.lineTo(i+h,h);c.moveTo(i,0);c.lineTo(i-h,h)}c.stroke();
+  c.strokeStyle='rgba(205,215,230,.16)';c.lineWidth=1;c.beginPath();for(let i=-h+1;i<w+h;i+=24){c.moveTo(i,0);c.lineTo(i+h,h);c.moveTo(i,0);c.lineTo(i-h,h)}c.stroke();
+  box(c,0,0,w,7,'#05070c');box(c,0,7,w,2,'#ff3b30');box(c,0,h-10,w,10,'#05070c');
+  box(c,0,0,16,h,'#05070c');box(c,w-16,0,16,h,'#05070c');box(c,2,0,10,h*.55,'#1a1d24');box(c,w-12,0,10,h*.55,'#1a1d24');
+  const vg=c.createRadialGradient(w/2,h/2,h*.35,w/2,h/2,w*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');c.fillStyle=vg;c.fillRect(0,0,w,h);c.restore()};
+ const draw=()=>{
+  oc.setTransform(off.width/w,0,0,off.height/h,0,0);scene(oc);
+  const i=Math.floor(f/PER),lf=f%PER,bob=Math.sin(f*.14)*2;let am='idle',ae=0;
+  if(i<seq.length){am=seq[i];ae=lf<CON?lf/CON:lf<CON+3?1:Math.max(0,1-(lf-CON-3)/6)}
+  const ko=o.finale&&f>seq.length*PER-PER+CON?Math.min(1,(f-(seq.length*PER-PER+CON))/24):0,hurtE=Math.min(1,hitT/5);
+  if(o.miss){fighter(oc,FA,ax,G,1,sc,hitT>0?'hit':'idle',hurtE,0,bob);fighter(oc,FB,bx,G,-1,sc,am,ae,0,-bob)}
+  else{fighter(oc,FB,bx,G,-1,sc,ko?'hit':hitT>0?'hit':'idle',ko?1:hurtE,ko,-bob);fighter(oc,FA,ax,G,1,sc,am,ae,0,bob)}
+  for(const p of sparks){oc.globalAlpha=Math.min(1,p.l/10);box(oc,p.x-3,p.y-3,6,6,p.c)}oc.globalAlpha=1;
+  c.setTransform(k,0,0,k,0,0);c.fillStyle='#050a14';c.fillRect(0,0,w,h);
+  if(shake>.4)c.translate(Math.round((Math.random()-.5)*shake),Math.round((Math.random()-.5)*shake));
+  c.imageSmoothingEnabled=false;c.drawImage(off,0,0,w,h);c.setTransform(k,0,0,k,0,0);fence();
+  c.textAlign='center';
+  if(label){c.font='700 19px "Pixelify Sans", sans-serif';c.lineWidth=5;c.strokeStyle='#050a14';c.strokeText(label,w/2,32);c.fillStyle='#eef2f7';c.fillText(label,w/2,32)}
+  if(ko>.4){c.font='700 '+Math.round(Math.min(72,w*.16))+'px "Pixelify Sans", sans-serif';c.lineWidth=8;c.strokeStyle='#050a14';c.strokeText('K.O.',w/2,h*.5);c.fillStyle='#ff3b30';c.fillText('K.O.',w/2,h*.5)}
+  if(flash>0){c.fillStyle=`rgba(255,255,255,${flash/30})`;c.fillRect(0,0,w,h)}};
+ const step=()=>{const i=Math.floor(f/PER),lf=f%PER;
+  if(i<seq.length&&lf===CON){hits++;hitT=10;const m=seq[i],heavy=m==='headkick'||m==='uppercut'||m==='knee';shake=heavy?8:4;
+   const tx=o.miss?ax+26*sc:bx-26*sc,ty=G+HY[m]*sc;for(let n=0;n<(heavy?16:8);n++){const a=Math.random()*6.283,v=2+Math.random()*4;sparks.push({x:tx,y:ty,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,l:14+Math.random()*10,c:o.miss?'#7fb2ff':'#ffe0a0'})}
+   label=o.miss?(hits>1?'you ate a combo':'you got tagged'):hits>1?`${hits}-hit combo!`:'clean shot';
+   if(o.finale&&i===seq.length-1){flash=8;label=''}}
+  sparks=sparks.filter(p=>(p.x+=p.vx,p.y+=p.vy,p.vy+=.3,--p.l>0));if(hitT>0)hitT--;shake*=.85;if(flash>0)flash--};
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){while(f<end){step();f++}sparks=[];shake=0;flash=0;draw();return}
+ const loop=()=>{step();draw();f++;if(f<=end&&cv.isConnected)fxId=requestAnimationFrame(loop)};loop()}
+
+/* live rarity */
+const MIN=20;let live={},liveN=0,mine={},uid=null,db=null,canWrite=true,writing=Promise.resolve(),liveState='wait';
+function agg(docs){live={};let n=0;for(const d of docs){const a=d.data()?.a;if(!a||typeof a!=='object')continue;n++;
+ for(const[k,v]of Object.entries(a)){if(typeof v!=='string'||v.length>120)continue;const o=live[k]||(live[k]={T:0,c:{}});o.T++;o.c[v]=(o.c[v]||0)+1}}liveN=n}
+function tierFor(q,e){const o=live[q.k];if(!o||o.T+(mine[q.k]?0:1)<MIN)return{t:e.t,est:true};
+ const T=o.T+(mine[q.k]?0:1),c=(o.c[e.n]||0)+(mine[q.k]===e.n?0:1),sh=c/T;
+ return{t:sh>=.3?0:sh>=.15?1:sh>=.07?2:sh>=.03?3:sh>=.01?4:5,share:sh,T}}
+const pctTxt=x=>x<.01?'under 1%':Math.round(x*100)+'%';
+function topLive(q,ex){const o=live[q.k];if(!o||o.T<MIN)return null;let best=null,bc=0;for(const e of q.A){const c=o.c[e.n]||0;if(e!==ex&&c>bc){bc=c;best=e}}return best}
+function setLive(st){liveState=st;const el=$('live');
+ el.textContent=st==='on'?`Live rarity: ${liveN} fan${liveN===1?' has':'s have'} played. Each prompt switches from estimates to live once ${MIN} fans answer it.`+(canWrite&&uid?'':' Your answers on this link are not added to the count.')
+  :st==='slow'?"Can't reach live player data yet, so rarity uses our estimates for now."
+  :'Rarity uses our estimates. Live player data works when the game is opened on claude.ai.'}
+function record(q,e){if(!db||!uid||!canWrite||mine[q.k]===e.n)return;mine[q.k]=e.n;const body={a:{...mine},at:Date.now()};
+ writing=writing.then(()=>db.doc('picks/'+uid).set(body)).catch(err=>{if(err&&err.code==='invalid_argument'){canWrite=false;setLive(liveState)}})}
+(async()=>{
+ if(!window.claude||typeof window.claude.use!=='function'){setLive('off');return}
+ try{const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+  if(!d){setLive('off');return}db=d;
+  if(u){uid=await u.id();const cw=await u.can('data.write');if(cw===false)canWrite=false}
+  const tmo=setTimeout(()=>{if(liveState==='wait')setLive('slow')},10000);
+  let seeded=false;
+  db.collection('picks').limit(1000).onSnapshot(sn=>{if(!sn.metadata.fromCache)clearTimeout(tmo);agg(sn.docs);
+   if(uid&&!seeded){const m=sn.docs.find(x=>x.id===uid);const a=m&&m.data()?.a;if(a&&typeof a==='object')mine={...a,...mine};if(!sn.metadata.fromCache)seeded=true}
+   setLive('on')},()=>{clearTimeout(tmo);setLive('off')});
+ }catch(e){setLive('off')}
+})();
+paintStats();home();
+}
+</script>
+</body>
+</html>
