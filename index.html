@@ -149,7 +149,7 @@ input[type=text]{border-radius:6px;border-width:2px;font-family:"Pixelify Sans",
   <h2>how it works</h2>
   <div class="how">
    <div><h3>Daily card</h3><p>Everyone gets the same seven prompts each day. You get one attempt, and your daily streak grows each day you play.</p></div>
-   <div><h3>Unlimited</h3><p>A fresh random card whenever you want to practise. Unlimited cards don't count toward your streak.</p></div>
+   <div><h3>Unlimited</h3><p>Practice as much as you want with fresh random cards. Unlimited games never count toward your best score, your streak or the live answer counts, so only daily cards shape the rankings.</p></div>
    <div><h3>Typing answers</h3><p>Small typos are forgiven, and a last name is enough when it's unique. Interim titles count as titles.</p></div>
    <div><h3>Where rarity comes from</h3><p>Rarity is live: once 20 fans have answered a prompt, its tiers come from what share of players gave each answer, counting each fan once per prompt. Until then a prompt uses our own estimates. Champions are checked against the titleholders listed on UFC.com as of November 2026.</p></div>
   </div>
@@ -166,7 +166,7 @@ const RANKS=[[0,'Unranked'],[60,'#15 ranked'],[130,'#10 ranked'],[200,'#7 ranked
 const Q=[
 {c:'Champions',q:'Name a fighter who has held UFC titles in two weight classes',p:1,a:"Conor McGregor|conor|notorious:0;Jon Jones|bones:1;Georges St-Pierre|gsp|georges st pierre|st pierre:1;Daniel Cormier|dc:1;Amanda Nunes:2;Alex Pereira|poatan:2;Randy Couture:3;Henry Cejudo:3;Ilia Topuria:4;Islam Makhachev|islam:2;BJ Penn|b j penn:4"},
 {c:'Grappling',q:'Name a submission hold',a:"Rear-naked choke|rear naked choke|rnc|rear naked|mata leao:0;Armbar|arm bar:0;Guillotine|guillotine choke:1;Triangle choke|triangle:1;Kimura:2;Arm-triangle choke|arm triangle|head and arm choke:2;Americana|keylock:3;D'Arce choke|darce|brabo choke:3;Anaconda choke|anaconda:3;Heel hook:3;Kneebar|knee bar:3;Omoplata:4;North-south choke|north south:4;Ezekiel choke|ezekiel:4;Calf slicer:4;Straight ankle lock|ankle lock:4;Von Flue choke|von flue:5;Twister:5;Gogoplata:5;Peruvian necktie:5;Suloev stretch:5;Bulldog choke:5;Neck crank|can opener:5;Inverted triangle:5;Wristlock|wrist lock:5"},
-{c:'World stage',q:'Name a country that has produced a UFC champion',a:"United States|usa|us|america|united states of america:0;Brazil|brasil:0;Russia|dagestan:1;Ireland:1;Canada:2;Mexico:2;Nigeria:2;Australia:3;New Zealand:3;China:3;Georgia:3;Spain:3;South Africa:4;United Kingdom|uk|england|great britain|britain:4;Poland:4;Kyrgyzstan:4;Cameroon:4;Czech Republic|czechia:4;France:4;Myanmar|burma:5;Netherlands|holland:5;Belarus:5;Jamaica:5;Peru:5;United Arab Emirates|uae:5;Sweden:5"},
+{c:'World stage',q:'Name a country that has produced a UFC champion (tournament winners count)',a:"United States|usa|us|america|united states of america:0;Brazil|brasil:0;Russia|dagestan|chechnya:1;Mexico:2;Australia:2;Canada:2;Ireland:2;United Kingdom|uk|england|great britain|britain:2;Nigeria:2;Georgia:3;China:3;New Zealand:3;Poland:3;Netherlands|holland|the netherlands:3;Kyrgyzstan:3;France:4;Cameroon:4;Czech Republic|czechia:4;South Africa:4;Belarus:4;Spain:4;United Arab Emirates|uae|emirates:4;Myanmar|burma:5;Japan:5;Jamaica:5;Peru:5;Sweden:5"},
 {c:'Nicknames',q:"Name a UFC fighter's nickname",a:"The Notorious · Conor McGregor|notorious:0;Bones · Jon Jones:0;The Eagle · Khabib Nurmagomedov|eagle:1;The Spider · Anderson Silva|spider:1;Poatan · Alex Pereira:1;Rowdy · Ronda Rousey:1;Cowboy · Donald Cerrone:1;The Last Stylebender · Israel Adesanya|last stylebender|stylebender:1;Rush · Georges St-Pierre:2;Suga · Sean O'Malley|sugar:2;The Predator · Francis Ngannou|predator:2;The Diamond · Dustin Poirier|diamond:2;The Korean Zombie · Chan Sung Jung|korean zombie|tkz:2;Gamebred · Jorge Masvidal:2;Thug Rose · Rose Namajunas|thug:3;Do Bronx · Charles Oliveira:3;The Iceman · Chuck Liddell|iceman:3;Wonderboy · Stephen Thompson|wonder boy:3;El Matador · Ilia Topuria|matador:3;Blessed · Max Holloway:3;Borz · Khamzat Chimaev:4;The Great · Alexander Volkanovski|great:4;Bullet · Valentina Shevchenko:4;The Lioness · Amanda Nunes|lioness:4;The Reaper · Robert Whittaker|reaper:4;Rocky · Leon Edwards:4;The Baddy · Paddy Pimblett|baddy:4;Shogun · Mauricio Rua:4;Triple C · Henry Cejudo:4;The Dragon · Lyoto Machida|dragon:4;The Machine · Merab Dvalishvili|machine:5;The Natural · Randy Couture|natural:5;The Prodigy · BJ Penn|prodigy:5;Minotauro · Antonio Rodrigo Nogueira:5;The Highlight · Justin Gaethje|highlight:3;No Mercy · Petr Yan:4;Bon Gamin · Ciryl Gane:5;Black Jag · Carlos Ulberg:5;The Fearless · Joshua Van|fearless:5"},
 {c:'Heavyweights',q:'Name a UFC heavyweight champion (interim counts)',p:1,a:"Jon Jones|bones:0;Francis Ngannou:0;Brock Lesnar:1;Stipe Miocic:1;Daniel Cormier|dc:1;Cain Velasquez|cain:2;Junior dos Santos|dos santos|jds|cigano:2;Tom Aspinall:2;Randy Couture:2;Fabricio Werdum:3;Frank Mir:3;Andrei Arlovski:3;Ciryl Gane|bon gamin:3;Shane Carwin:4;Antonio Rodrigo Nogueira|minotauro|big nog:4;Tim Sylvia:4;Mark Coleman:4;Josh Barnett:4;Ricco Rodriguez:5;Bas Rutten:5;Kevin Randleman:5;Maurice Smith:5"},
 {c:'Results',q:'Name a way a UFC fight can end',a:"Knockout|ko:0;TKO|technical knockout|referee stoppage:0;Submission|tap out|tapout:0;Unanimous decision|decision:1;Split decision:2;Majority decision:3;Doctor stoppage|doctors stoppage:3;Disqualification|dq:3;No contest|nc:3;Draw:3;Corner stoppage|retirement|corner retirement:4;Verbal submission|verbal tap:4;Technical submission:5;Technical decision:5;Technical draw:5"},
@@ -232,7 +232,7 @@ function home(){
  card.innerHTML=`<div class="meta"><span>Daily card <b>#${cardNo}</b></span><span>${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</span></div>
   <h2 class="prompt">${done?`You scored ${done.score} on today's card`:'Tonight: seven bouts, one belt'}</h2>
   <p class="lead">${done?`That's ${esc(RANKS[rankOf(done.score)][1])}. A new card drops at midnight. Keep sharp with an unlimited card.`:'Every prompt has dozens of right answers. The obvious one gets you 5 points. The one nobody else thinks of gets you 100.'}</p>
-  <div class="row" style="margin-top:auto">${done?`<button class="go" id="un">Play unlimited</button><button class="ghost" id="see">See today's results</button>`:`<button class="go" id="day">Start today's card</button><button class="ghost" id="un">Play unlimited</button>`}</div>
+  <div class="row" style="margin-top:auto">${done?`<button class="go" id="un">Play unlimited (practice)</button><button class="ghost" id="see">See today's results</button>`:`<button class="go" id="day">Start today's card</button><button class="ghost" id="un">Play unlimited (practice)</button>`}</div>
   <p class="small">Tip: say what a hardcore fan would say, not what your uncle would.</p>`;
  $('day')?.addEventListener('click',()=>start('daily'));
  $('un').addEventListener('click',()=>start('free'));
@@ -243,7 +243,7 @@ function start(mode){
  g={mode,qs,i:0,res:[]};ask()}
 function ask(){
  const q=Q[g.qs[g.i]];g.dead=Date.now()+TIME*1000;g.busy=false;
- card.innerHTML=`<div class="meta"><span>${g.mode==='daily'?'Daily card #'+cardNo:'Unlimited'} · Bout <b>${g.i+1}</b> of 7</span>${dots()}</div>
+ card.innerHTML=`<div class="meta"><span>${g.mode==='daily'?'Daily card #'+cardNo:'Unlimited · practice'} · Bout <b>${g.i+1}</b> of 7</span>${dots()}</div>
   <span class="cat">${q.c}</span><h2 class="prompt popin">${q.q}</h2>
   <div class="row" style="gap:12px;flex-wrap:nowrap"><div class="timer" id="tb" style="flex:1"><i id="tf"></i></div><span class="tleft" id="tl">${TIME}s</span></div>
   <form id="f" autocomplete="off"><input type="text" id="in" placeholder="type your answer" aria-label="Your answer" autocapitalize="words" spellcheck="false" enterkeyhint="go"><button class="go">Lock it in</button></form>
@@ -282,8 +282,8 @@ function end(replay){
  const s=total(),r=rankOf(s);paintLadder(s);
  if(!replay){
   if(g.mode==='daily'){ls.set('rf-day-'+today,{score:s,qs:g.qs,res:g.res});
-   const y=new Date();y.setDate(y.getDate()-1);stats.streak=stats.last===dkey(y)?stats.streak+1:stats.last===today?stats.streak:1;stats.last=today}
-  stats.best=Math.max(stats.best,s);stats.played++;ls.set('rf-stats',stats);paintStats()}
+   const y=new Date();y.setDate(y.getDate()-1);stats.streak=stats.last===dkey(y)?stats.streak+1:stats.last===today?stats.streak:1;stats.last=today;
+   stats.best=Math.max(stats.best,s);stats.played++;ls.set('rf-stats',stats);paintStats()}}
  const bars=g.res.map(x=>x.t<0?'·':'▁▂▃▅▆█'[x.t]).join('');
  const share=`Octillion ${g.mode==='daily'?'#'+cardNo:'(unlimited)'}\n${bars}  ${s}/700\n${RANKS[r][1]}`;
  card.innerHTML=`<div class="meta"><span>${g.mode==='daily'?'Daily card #'+cardNo:'Unlimited card'} · Final</span>${dots()}</div><canvas class="fight" id="fx" aria-label="Knockout"></canvas>
@@ -291,7 +291,7 @@ function end(replay){
   <table class="sum"><thead><tr><th>Prompt</th><th>Your answer</th><th>Tier</th><th style="text-align:right">Pts</th></tr></thead><tbody>
   ${g.res.map((x,i)=>`<tr><td>${Q[g.qs[i]].c}</td><td>${x.a?esc(x.a):'<span style="color:var(--mute)">No answer</span>'}</td><td>${x.t<0?'<span style="color:var(--mute)">Miss</span>':chip(x.t)}</td><td class="n">${x.pts}</td></tr>`).join('')}
   </tbody></table>
-  <textarea class="share" id="sh" readonly aria-label="Shareable result">${esc(share)}</textarea>
+  ${g.mode==='daily'?'':'<p class="small">Practice round: not counted toward your best score, streak or the live player counts.</p>'}<textarea class="share" id="sh" readonly aria-label="Shareable result">${esc(share)}</textarea>
   <div class="row"><button class="go" id="cp">Copy result</button><button class="ghost" id="again">Play unlimited</button><button class="ghost" id="hm">Home</button></div>`;
  playFight($('fx'),{moves:FIN,finale:true});
  $('cp').addEventListener('click',async()=>{const b=$('cp');try{await navigator.clipboard.writeText(share);b.textContent='Copied'}catch(e){$('sh').select();b.textContent='Selected, press copy'}});
@@ -400,7 +400,7 @@ function setLive(st){liveState=st;const el=$('live');
  el.textContent=st==='on'?`Live rarity: ${liveN} fan${liveN===1?' has':'s have'} played. Each prompt switches from estimates to live once ${MIN} fans answer it.`+(canWrite&&uid?'':' Your answers on this link are not added to the count.')
   :st==='slow'?"Can't reach live player data yet, so rarity uses our estimates for now."
   :'Rarity uses our estimates. Live player data works when the game is opened on claude.ai.'}
-function record(q,e){if(!db||!uid||!canWrite||mine[q.k]===e.n)return;mine[q.k]=e.n;const body={a:{...mine},at:Date.now()};
+function record(q,e){if(!g||g.mode!=='daily'||!db||!uid||!canWrite||mine[q.k]===e.n)return;mine[q.k]=e.n;const body={a:{...mine},at:Date.now()};
  writing=writing.then(()=>db.doc('picks/'+uid).set(body)).catch(err=>{if(err&&err.code==='invalid_argument'){canWrite=false;setLive(liveState)}})}
 (async()=>{
  if(!window.claude||typeof window.claude.use!=='function'){setLive('off');return}
