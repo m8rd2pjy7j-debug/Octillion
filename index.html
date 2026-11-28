@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rare Finish Fight Trivia</title>
+<title>Octillion: UFC Trivia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -114,8 +114,8 @@ input[type=text]{border-radius:6px;border-width:2px;font-family:"Pixelify Sans",
 
 <section class="band" id="play" style="padding-top:8px">
  <div class="col">
-  <h1 class="mark">RARE <span>FINISH</span></h1>
-  <p class="tag">seven ufc prompts a day. obvious answers barely count. rare ones win the belt.</p>
+  <h1 class="mark"><span>OCT</span>ILLION</h1>
+  <p class="tag">seven ufc prompts a day. obvious answers barely count. be one in an octillion.</p>
   <div class="meter" aria-label="Your ranking">
    <div class="mtop"><b id="total">0</b><span class="rk" id="rankName">Unranked</span><svg  viewBox="0 0 400 120" aria-hidden="true">
      <defs><linearGradient id="pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f4ee"/><stop offset=".55" stop-color="#c9c4ba"/><stop offset="1" stop-color="#8e8a82"/></linearGradient>
@@ -125,7 +125,7 @@ input[type=text]{border-radius:6px;border-width:2px;font-family:"Pixelify Sans",
      <g fill="url(#pl)" stroke="#5f5b55" stroke-width="1.5"><rect x="40" y="34" width="50" height="52" rx="8"/><rect x="310" y="34" width="50" height="52" rx="8"/>
      <polygon points="166,6 234,6 268,40 268,80 234,114 166,114 132,80 132,40"/></g>
      <polygon points="175,20 225,20 252,46 252,74 225,100 175,100 148,74 148,46" fill="none" stroke="#e0241b" stroke-width="4"/>
-     <text x="200" y="72" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="34" fill="#2a2a2e">RF</text>
+     <text x="200" y="72" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="34" fill="#2a2a2e">OC</text>
      <text x="65" y="66" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="15" fill="#3a3a3e">7</text><text x="335" y="66" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="15" fill="#3a3a3e">700</text>
     </svg></div>
    <div class="mbar"><i id="mfill"></i></div>
@@ -139,7 +139,7 @@ input[type=text]{border-radius:6px;border-width:2px;font-family:"Pixelify Sans",
 <section class="band sec" id="scoring">
  <div class="col">
   <h2>six tiers of rare</h2>
-  <p>Every correct answer lands on a tier. Name the fighter everybody knows and you're on the undercard. Name the one only a hardcore fan remembers and you get the title shot.</p>
+  <p>Every correct answer lands on a tier. Name the fighter everybody knows and you're on the undercard. Name the one only a hardcore fan remembers and you're one in an octillion.</p>
   <div class="tiers" id="tierList"></div>
  </div>
 </section>
@@ -156,11 +156,11 @@ input[type=text]{border-radius:6px;border-width:2px;font-family:"Pixelify Sans",
  </div>
 </section>
 
-<footer>rare finish is an unofficial fan game, not affiliated with the ufc. your best score and streak are saved in this browser.</footer>
+<footer>octillion is an unofficial fan game, not affiliated with the ufc. your best score and streak are saved in this browser.</footer>
 
 <script>
 {
-const TIERS=[{n:'Undercard',p:5,bg:'#16233a',fg:'#a9b8cc'},{n:'Prelims',p:15,bg:'#123a4a',fg:'#9fe7f2'},{n:'Main card',p:30,bg:'#1b6f7f',fg:'#e8fbff'},{n:'Co-main',p:50,bg:'#35d0e4',fg:'#04121a'},{n:'Main event',p:75,bg:'#ffffff',fg:'#0b1830'},{n:'Title shot',p:100,bg:'#ff3b30',fg:'#ffffff'}];
+const TIERS=[{n:'Undercard',p:5,bg:'#16233a',fg:'#a9b8cc'},{n:'Prelims',p:15,bg:'#123a4a',fg:'#9fe7f2'},{n:'Main card',p:30,bg:'#1b6f7f',fg:'#e8fbff'},{n:'Co-main',p:50,bg:'#35d0e4',fg:'#04121a'},{n:'Main event',p:75,bg:'#ffffff',fg:'#0b1830'},{n:'One in an octillion',p:100,bg:'#ff3b30',fg:'#ffffff'}];
 const TDESC=['The answer everyone says','Known to most fans','A solid pick','Getting deep','Hardcore territory','Almost nobody names this'];
 const RANKS=[[0,'Unranked'],[60,'#15 ranked'],[130,'#10 ranked'],[200,'#7 ranked'],[280,'#5 ranked'],[360,'#3 ranked'],[440,'#1 contender'],[520,'Champion'],[640,'Undisputed GOAT']];
 const Q=[
@@ -285,7 +285,7 @@ function end(replay){
    const y=new Date();y.setDate(y.getDate()-1);stats.streak=stats.last===dkey(y)?stats.streak+1:stats.last===today?stats.streak:1;stats.last=today}
   stats.best=Math.max(stats.best,s);stats.played++;ls.set('rf-stats',stats);paintStats()}
  const bars=g.res.map(x=>x.t<0?'·':'▁▂▃▅▆█'[x.t]).join('');
- const share=`Rare Finish ${g.mode==='daily'?'#'+cardNo:'(unlimited)'}\n${bars}  ${s}/700\n${RANKS[r][1]}`;
+ const share=`Octillion ${g.mode==='daily'?'#'+cardNo:'(unlimited)'}\n${bars}  ${s}/700\n${RANKS[r][1]}`;
  card.innerHTML=`<div class="meta"><span>${g.mode==='daily'?'Daily card #'+cardNo:'Unlimited card'} · Final</span>${dots()}</div><canvas class="fight" id="fx" aria-label="Knockout"></canvas>
   <div><span class="big popin">${s}</span><h2 style="font-size:clamp(22px,4vw,30px);margin-top:6px;text-transform:lowercase">${esc(RANKS[r][1])}</h2></div>
   <table class="sum"><thead><tr><th>Prompt</th><th>Your answer</th><th>Tier</th><th style="text-align:right">Pts</th></tr></thead><tbody>
