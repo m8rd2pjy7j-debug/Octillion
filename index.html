@@ -395,7 +395,10 @@ function playFight(cv,o){
  const loop=()=>{step();draw();f++;if(f<=end&&cv.isConnected)fxId=requestAnimationFrame(loop)};loop()}
 
 /* live rarity */
-const MIN=20;let live={},liveN=0,mine={},uid=null,db=null,canWrite=true,writing=Promise.resolve(),liveState='wait';
+/* Shared answer counts on playoctillion.com come from Supabase. Fill in the project URL and
+   the publishable (anon) key from Supabase → Project Settings → API. Both are safe to publish. */
+const SUPA={url:'',key:''};
+const MIN=20;let live={},liveN=0,mine={},uid=null,db=null,saver=null,canWrite=true,writing=Promise.resolve(),liveState='wait';
 function agg(docs){live={};let n=0;for(const d of docs){const a=d.data()?.a;if(!a||typeof a!=='object')continue;n++;
  for(const[k,v]of Object.entries(a)){if(typeof v!=='string'||v.length>120)continue;const o=live[k]||(live[k]={T:0,c:{}});o.T++;o.c[v]=(o.c[v]||0)+1}}liveN=n}
 function tierFor(q,e){const o=live[q.k];if(!o||o.T+(mine[q.k]?0:1)<MIN)return{t:e.t,est:true};
@@ -406,13 +409,32 @@ function topLive(q,ex){const o=live[q.k];if(!o||o.T<MIN)return null;let best=nul
 function setLive(st){liveState=st;const el=$('live');
  el.textContent=st==='on'?`Live rarity: ${liveN} fan${liveN===1?' has':'s have'} played. Each prompt switches from estimates to live once ${MIN} fans answer it.`+(canWrite&&uid?'':' Your answers on this link are not added to the count.')
   :st==='slow'?"Can't reach live player data yet, so rarity uses our estimates for now."
-  :'Rarity uses our estimates. Live player data works when the game is opened on claude.ai.'}
-function record(q,e){if(!g||g.mode!=='daily'||!db||!uid||!canWrite||mine[q.k]===e.n)return;mine[q.k]=e.n;const body={a:{...mine},at:Date.now()};
- writing=writing.then(()=>db.doc('picks/'+uid).set(body)).catch(err=>{if(err&&err.code==='invalid_argument'){canWrite=false;setLive(liveState)}})}
+  :'Rarity uses our estimates for now.'}
+function record(q,e){if(!g||g.mode!=='daily'||!saver||!uid||!canWrite||mine[q.k]===e.n)return;mine[q.k]=e.n;
+ writing=writing.then(()=>saver(q.k,e.n)).catch(err=>{if(err&&err.code==='invalid_argument'){canWrite=false;setLive(liveState)}})}
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function startSupabase(){
+ const tmo=setTimeout(()=>{if(liveState==='wait')setLive('slow')},10000);
+ try{
+  await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
+  const sb=window.supabase.createClient(SUPA.url,SUPA.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'octillion-auth'}});
+  let {data:{session}}=await sb.auth.getSession();
+  if(!session){const r=await sb.auth.signInAnonymously();if(r.error)canWrite=false;else session=r.data.session}
+  uid=session?.user?.id||null;
+  if(uid){const {data}=await sb.from('picks').select('qkey,answer');for(const x of data||[])if(!(x.qkey in mine))mine[x.qkey]=x.answer}
+  const refresh=async()=>{const {data,error}=await sb.rpc('pick_counts');if(error||!data)throw error||new Error('no data');
+   const L={};for(const x of data.counts||[]){const o=L[x.q]||(L[x.q]={T:0,c:{}});o.T+=x.n;o.c[x.a]=(o.c[x.a]||0)+x.n}
+   live=L;liveN=data.players||0;clearTimeout(tmo);setLive('on')};
+  saver=async(k,v)=>{const {error}=await sb.from('picks').upsert({user_id:uid,qkey:k,answer:v,updated_at:new Date().toISOString()},{onConflict:'user_id,qkey'});
+   if(error)throw error;refresh().catch(()=>{})};
+  await refresh();
+  setInterval(()=>{if(!document.hidden)refresh().catch(()=>{})},60000);
+ }catch(e){clearTimeout(tmo);setLive(liveN?'on':'off')}
+}
 (async()=>{
- if(!window.claude||typeof window.claude.use!=='function'){setLive('off');return}
+ if(!window.claude||typeof window.claude.use!=='function'){if(SUPA.url&&SUPA.key)startSupabase();else setLive('off');return}
  try{const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
-  if(!d){setLive('off');return}db=d;
+  if(!d){setLive('off');return}db=d;saver=()=>db.doc('picks/'+uid).set({a:{...mine},at:Date.now()});
   if(u){uid=await u.id();const cw=await u.can('data.write');if(cw===false)canWrite=false}
   const tmo=setTimeout(()=>{if(liveState==='wait')setLive('slow')},10000);
   let seeded=false;
